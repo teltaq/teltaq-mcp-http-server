@@ -1,0 +1,33 @@
+[project]
+name = "teltaq-mcp-http-server"
+version = "1.0.0"
+description = "A Streamable HTTP MCP server starter for Teltaq: tools, form and URL elicitation, bearer auth"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp==2.2.0",
+    "mcp-types==2.2.0",
+    "uvicorn>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "anyio>=4",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
